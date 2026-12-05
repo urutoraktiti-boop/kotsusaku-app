@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-<title>コツコツ✏️サクサク🌸</title><link rel="stylesheet" href="./kotsusaku.css?v=kotsusaku-v125-crazy5-1010">
+<title>コツコツ✏️サクサク🌸</title><link rel="stylesheet" href="./kotsusaku.css?v=kotsusaku-v126-crazy10-1205">
 <style id="subject-colors">
 /* ── 科目カラー（10分マスの科目別色分け） ──
    ⚠ 色を変えるときは JS の SUBJECT_PALETTE 定数と両方直すこと（canvas描画・凡例ドットで使用） */
@@ -93,7 +93,7 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
-<link rel="stylesheet" href="./kotsu-tasks.css?v=kotsusaku-v125-crazy5-1010">
+<link rel="stylesheet" href="./kotsu-tasks.css?v=kotsusaku-v126-crazy10-1205">
 </head>
 <body>
 <canvas id="fw-canvas"></canvas>
@@ -1386,7 +1386,7 @@
   setTimeout(window.__kotsusakuEnsureForecast,900);
   setTimeout(window.__kotsusakuEnsureForecast,2000);
 })();
-</script><script src="./kotsu-tasks.js?v=kotsusaku-v125-crazy5-1010"></script><script>
+</script><script src="./kotsu-tasks.js?v=kotsusaku-v126-crazy10-1205"></script><script>
 
 const $=id=>document.getElementById(id);
 
@@ -1472,7 +1472,7 @@ function trackEvent(name, params) {
   }
   try {
     analytics.logEvent(name, Object.assign({
-      app_version: 'kotsusaku-v125-crazy5-1010'
+      app_version: 'kotsusaku-v126-crazy10-1205'
     }, params || {}));
   } catch(e) {
     console.warn('Analytics送信エラー:', e);
@@ -1775,7 +1775,7 @@ function _memoStat(key, fn) {
     const now = new Date().toISOString();
     const base = {
       userId: getAnonymousId(),
-      appVersion: 'kotsusaku-v125-crazy5-1010',
+      appVersion: 'kotsusaku-v126-crazy10-1205',
       lastAccess: now,
       firstAccess: getFirstAccess(),
       os: device.os,
@@ -7245,6 +7245,10 @@ const CRAZY10_EVENTS=[
   // 2026-10-12：急きょ決定した月曜（スポーツの日）の一日限りの回（series なし＝この日だけで1つの回）
   // 5:00〜10:00・休憩なし ＝ 実質5時間 → 呼び名は自動で Crazy5 になる
   {dateStr:'2026-10-12',start:5,end:10,finaleAt:9+55/60,isOfficial:true,label:'SPECIAL'},
+  // 2026-12-06：湘南国際マラソンとのコラボ回（series なし＝この日だけで1つの回）
+  // 5:00〜16:00・休憩12:00〜13:00 ＝ 実質10時間 → 呼び名は自動で Crazy10 になる
+  // label はフィナーレ・設定一覧の見出しにそのまま出る（「×湘南国際マラソン (12/6)」）
+  {dateStr:'2026-12-06',start:5,end:16,breakStart:12,breakEnd:13,finaleAt:15+55/60,isOfficial:true,label:'×湘南国際マラソン'},
 ];
 // ── 「回（series）」の判定 ──
 // series が無いイベントは、その日1日だけで1つの回として扱う
@@ -7295,7 +7299,8 @@ function _getEventTimeText(ev){
 // 前夜告知トーストを出す日（＝開催日の「前日」を書く）。'2026-08-12' は 8/13 開催の前夜、
 // '2026-08-20'/'2026-08-21' は 8/21・8/22（2日連続開催）それぞれの前夜、'2026-09-26' は 9/27 開催の前夜、
 // '2026-10-11' は 10/12 開催の前夜
-const CRAZY10_PREVIEW_DATES=['2026-05-15','2026-05-16','2026-08-12','2026-08-20','2026-08-21','2026-09-26','2026-10-11'];
+// '2026-12-05' は 12/6（湘南国際マラソンコラボ）開催の前夜
+const CRAZY10_PREVIEW_DATES=['2026-05-15','2026-05-16','2026-08-12','2026-08-20','2026-08-21','2026-09-26','2026-10-11','2026-12-05'];
 function _toLocalDateStr(d){const y=d.getFullYear(),mo=String(d.getMonth()+1).padStart(2,'0'),dd=String(d.getDate()).padStart(2,'0');return y+'-'+mo+'-'+dd;}
 function _formatEventDateShort(dateStr){const p=(dateStr||'').split('-');return p.length===3?(Number(p[1])+'/'+Number(p[2])):dateStr;}
 function _formatEventFinaleDate(ev){
@@ -8665,7 +8670,7 @@ var _nowMinuteTimer=setInterval(()=>{if(!document.hidden&&currentView==='daily')
 // ============================================================
 (function(){
   // ── バージョン管理：version.json が唯一のソース ──
-  var CURRENT_VERSION = 'kotsusaku-v125-crazy5-1010'; // フォールバック（オフライン時）
+  var CURRENT_VERSION = 'kotsusaku-v126-crazy10-1205'; // フォールバック（オフライン時）
   var _bannerShown = false;
   var _updateBtnLabel = null; // 更新ボタンの元の文言（再表示時に戻すため）
   var _pendingWorker = null;
